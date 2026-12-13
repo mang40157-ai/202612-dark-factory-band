@@ -1,0 +1,40 @@
+# Secrets and credentials — never commit these (hackathon rule)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.next/
+npm-debug.log*
+
+# Containers and local data
+*.log
+tmp/
+.data/
+*.sqlite
+*.sqlite3
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Nested repositories — a stage folder must never carry its own .git
+stage-*/.git/
