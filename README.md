@@ -8,7 +8,7 @@ The judging rule we design around is simple — **nobody scores their own work**
 stage only when the verifier cites an acceptance-ledger row and a reproduction command.
 
 - Event page: https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon
-- Team: Team MangGyu (Starfield Labs `mang40157`)
+- Team: Team skystar (Starfield Labs `mang40157`)
 - Builder: Mingyu Kim (@mang40157-ai)
 
 ## Status
