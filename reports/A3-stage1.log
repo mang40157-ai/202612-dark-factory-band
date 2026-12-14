@@ -1,0 +1,19 @@
+# Dark Factory 제출 준비 — /workspace/work/contest/dark-factory-band/repo
+
+[OK] D0/D1 mandates 3종·오염: 3개 · 오염 0건 · 과제 용어 목록 없음(--task-terms)
+[OK] D2 FACTORY.md: FACTORY.md (5269B)
+[FAIL] D3 room.json: room.json 없음(룸 세션 다운로드 필요)
+[WARN] D4 stage-N/RUN.md: docker 미설치 — 이 PC에서 컨테이너 검증 불가(사람 확인 필요)
+[FAIL] D5 영상: 영상(.mp4/.webm) 없음 — 룸 녹화가 들어간 5분 이하 영상 필요
+[FAIL] D5 PDF: PDF 발표자료 없음 — 50MB 이하 PDF 필요
+
+판정: 실격 위험 3건 (경고 1)
+
+## 이 컨테이너 환경 보충 (2026-12-14 19:1x KST, 피클)
+docker: 이 작업 컨테이너에 없음(`which docker` → not found) → `--docker` 클린 컨테이너 검증은 PC 브리지에서 수행 필요.
+대신 같은 소스를 호스트 파이썬으로 기동해 응답을 확인:
+  $ PORT=18080 python3 stage-1/app.py &
+  stage-1 placeholder listening on 0.0.0.0:18080
+  $ curl -fsS http://127.0.0.1:18080/health
+  {"status": "ok", "stage": 1}      # HTTP 200, exit 0
+따라서 남은 검증은 docker build/run(--network=none) 한 가지이며, Dockerfile은 python:3.12-slim + 비루트(uid 10001) + CMD python app.py.
