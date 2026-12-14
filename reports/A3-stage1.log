@@ -17,3 +17,8 @@ docker: 이 작업 컨테이너에 없음(`which docker` → not found) → `--d
   $ curl -fsS http://127.0.0.1:18080/health
   {"status": "ok", "stage": 1}      # HTTP 200, exit 0
 따라서 남은 검증은 docker build/run(--network=none) 한 가지이며, Dockerfile은 python:3.12-slim + 비루트(uid 10001) + CMD python app.py.
+
+## 2026-12-14 19:13 추가 — PC 브리지(아스트라) 확인
+아스트라 답변: "Docker 없음(현재 셸에서 docker 명령을 찾지 못해 빌드·실행 exit code는 확인 불가)".
+→ 이 작업 컨테이너와 PC 셸 모두 docker가 없다. Docker Desktop/Engine이 있는 환경에서
+   stage-1/RUN.md의 "Clean-start check — no outbound network" 절차를 실행하고 stdout·exit code를 이 파일에 붙여야 T-003이 닫힌다.

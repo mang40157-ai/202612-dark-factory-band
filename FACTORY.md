@@ -13,7 +13,7 @@ Three seats, two vendors. The seat that checks the work is never the seat that w
 |---|---|---|---|
 | Architect | Claude Code | Claude Opus class | Turns a job into ordered stages and an acceptance ledger; accepts or rejects a stage |
 | Builder | Claude Code | Claude Sonnet class | Implements one stage folder, runs its own tests, commits |
-| Verifier | Codex | GPT class | Writes acceptance tests from the specification before reading the code; issues one verdict |
+| Verifier | Codex | runtime default (GPT class) | Writes acceptance tests from the specification before reading the code; issues one verdict |
 
 Each seat has a standing instruction in `mandates/` (architect.md, builder.md, verifier.md). The mandates
 are deliberately task-agnostic: no endpoint, field name, status code or product vocabulary from the
@@ -26,14 +26,18 @@ also the only human message a stage receives.
    work path, the allowed scope and the container condition. One message, no follow-ups.
 2. **Plan.** The Architect restates the job as a list of ends, writes them into an acceptance ledger
    (rows, each with a verification command and an evidence path), and hands the Builder the goal, the
-   specification, the ledger and the work path.
+   specification, the ledger and the work path. Every row must quote the specification sentence it was
+   derived from, so that a row cannot be invented to make later work look done.
 3. **Build.** The Builder implements only inside the assigned stage folder, keeps the tree clean,
    commits, builds and starts the container itself, and hands over the commit identifier with the
    commands and their output.
-4. **Check.** Before reading the implementation the Verifier writes tests derived from the
-   specification, deliberately plants one expected defect in its own tests to show they can fail, then
-   runs them against the committed work and issues exactly one verdict: accepted, rejected, or
-   undecidable.
+4. **Check.** The Verifier first certifies the ledger itself — every row tied to a specification
+   sentence, every row runnable — and rejects the stage if a row is unanchored. Then, before reading the
+   implementation, it writes tests derived from the specification and commits them on their own: that
+   test commit's hash and timestamp must precede the implementation commit, and both go into the
+   handoff, so the order can be checked afterwards instead of trusted. It deliberately plants one
+   expected defect in its own tests to show they can fail, runs them against the committed work, and
+   issues exactly one verdict: accepted, rejected, or undecidable.
 5. **Gate.** The Architect accepts only when the verdict cites a ledger row number and a reproduction
    command. Anything else goes back to the Builder with the failing row named.
 
@@ -44,6 +48,9 @@ repository. The next stage is not opened before that.
 
 - Every handoff carries the same five fields: goal, scope of change, verification performed with actual
   output, open items, and the single next action for one named seat.
+- A handoff into checking names two commits: the test commit written from the specification and the
+  implementation commit it is run against. The test commit is the earlier of the two, or the stage is
+  sent back.
 - The specification is quoted in full in each handoff. A seat reads only the messages addressed to it,
   so pointing at an earlier message is not a handoff.
 - A refusal is a handoff too: it names what was missing or out of scope, on which line of the

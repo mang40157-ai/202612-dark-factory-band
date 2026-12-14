@@ -36,7 +36,7 @@ def main() -> int:
         return 2
 
     run = subprocess.run(
-        ["docker", "run", "-d", "--rm", "--network=none", "-p", f"{a.port}:{a.port}",
+        ["docker", "run", "-d", "--rm", "--network=none",
          "-e", f"PORT={a.port}", a.image],
         capture_output=True, text=True, timeout=a.timeout,
     )

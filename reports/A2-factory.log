@@ -1,7 +1,7 @@
 # Dark Factory 제출 준비 — /workspace/work/contest/dark-factory-band/repo
 
 [OK] D0/D1 mandates 3종·오염: 3개 · 오염 0건 · 과제 용어 목록 없음(--task-terms)
-[OK] D2 FACTORY.md: FACTORY.md (5269B)
+[OK] D2 FACTORY.md: FACTORY.md (6003B)
 [FAIL] D3 room.json: room.json 없음(룸 세션 다운로드 필요)
 [WARN] D4 stage-N/RUN.md: 1단계 파일은 있음 — 클린 컨테이너 기동은 --docker로 확인
 [FAIL] D5 영상: 영상(.mp4/.webm) 없음 — 룸 녹화가 들어간 5분 이하 영상 필요
