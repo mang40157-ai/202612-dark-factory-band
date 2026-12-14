@@ -29,3 +29,10 @@
 ## 남은 미검증
 
 - `docker build` · `docker run --network=none` 실행 증거 0건 — 이 작업 컨테이너에 docker가 없고, 아스트라가 도는 PC 셸에서도 `docker` 명령을 찾지 못했다. Docker가 있는 환경에서 `stage-1/RUN.md`의 절차를 한 번 돌려 stdout·exit 0을 `reports/A3-stage1.log`에 붙여야 T-003이 닫힌다.
+
+## 2라운드 (19:38~19:45 KST, `69da47f`)
+
+- **아스트라**: "치명 리스크: 없음". Docker 확인 경로도 "없음"(Docker Desktop 설치 여부를 확인한 정보가 없다는 뜻).
+- **페이블**: ① "`69da47f`가 PC 폴더에 반영됐다"는 주장은 그 시점 PC HEAD가 `e45e62e`라 거짓 ② 실격 조건("clean container 기동")을 Docker로 한 번도 검증하지 않았다 → Docker 있는 환경 또는 GitHub Actions에서 `--docker` 로그를 커밋하라고 제안.
+- **조치**: `@저장소` 즉시 동기화로 PC 폴더를 `69da47f`로 맞췄다(브리지 응답: `202612-dark-factory-band: 최신 · 69da47f`). ①은 해소.
+- **미해소**: ② Docker 실행 증거. GitHub Actions 워크플로를 준비했으나 Pickle GitHub 앱에 `workflows` 권한이 없어 푸시가 거부됐다("refusing to allow a GitHub App to create or update workflow … without `workflows` permission"). 워크플로 원본은 `work/contest/dark-factory-band/ci/stage-container.yml`에 두고 승인 후 반영한다. 이 항목이 닫히기 전에는 "빌드된다"는 주장에 근거가 없다고 본다(페이블 판정 채택).
