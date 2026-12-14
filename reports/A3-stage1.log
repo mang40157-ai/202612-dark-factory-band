@@ -22,3 +22,10 @@ docker: 이 작업 컨테이너에 없음(`which docker` → not found) → `--d
 아스트라 답변: "Docker 없음(현재 셸에서 docker 명령을 찾지 못해 빌드·실행 exit code는 확인 불가)".
 → 이 작업 컨테이너와 PC 셸 모두 docker가 없다. Docker Desktop/Engine이 있는 환경에서
    stage-1/RUN.md의 "Clean-start check — no outbound network" 절차를 실행하고 stdout·exit code를 이 파일에 붙여야 T-003이 닫힌다.
+
+## 2026-12-14 20:20 — 네트워크 격리 대체 검증 시도(실패)
+`unshare -rn`으로 새 네트워크 네임스페이스에서 app.py를 띄워 --network=none과 같은 조건을 흉내내려 했으나
+  unshare: unshare failed: Operation not permitted
+샌드박스가 user/network namespace 생성을 막아 불가. 컨테이너 런타임(podman/buildah/nerdctl/runc)도 없음(`command -v` 전부 none).
+결론: 이 작업 환경에서는 docker 검증을 대체할 경로가 없다. 남은 경로는 (a) Pickle GitHub 앱 `workflows` 권한 → GitHub Actions,
+(b) Docker가 있는 다른 기기에서 stage-1/RUN.md 1회 실행. 둘 다 사람 손이 필요하다.
