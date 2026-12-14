@@ -38,3 +38,6 @@ Thumbs.db
 
 # Nested repositories — a stage folder must never carry its own .git
 stage-*/.git/
+
+# Evidence logs required by the acceptance ledger (see plans/202612-dark-factory-band.md §6)
+!reports/*.log
